@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOOM COLLEGE - Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: white;
+    }
+
+    h2, h3 {
+      text-align: center;
+    }
+
+    .form-container {
+      width: 600px;
+      margin: auto;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+    
+    }
+
+    .form-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      width: 180px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+      flex: 1;
+      padding: 6px;
+    }
+
+    .form-group input[type="radio"] {
+      flex: none;
+      margin-left: 10px;
+    }
+
+    hr {
+      border: 1px solid #ccc;
+      margin: 20px 0;
+    }
+
+    .address-title {
+      text-align: center;
+      font-weight: bold;
+      margin: 10px 0 10px;
+    }
+
+    .button-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 8px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: white;
+     
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #modalBox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      text-align: center;
+      padding-top: 200px;
+    }
+
+    #modalContent {
+      background: white;
+      display: inline-block;
+      padding: 20px 40px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>BLOOM COLLEGE</h2>
+  <h3>Student Registration Form</h3>
+
+  <div class="form-container">
+    <form id="registerForm">
+
+      <div class="form-group">
+        <label>Student Image:</label>
+        <input type="file" accept="image/*">
+        <small>(less than 5 MB)</small>
+      </div>
+
+      <div class="form-group">
+        <label>Student Name:</label>
+        <input type="text" id="studentName" onchange="toUpper(this)">
+      </div>
+
+      <div class="form-group">
+        <label>Father’s Name:</label>
+        <input type="text" id="fatherName" onchange="toUpper(this)">
+      </div>
+
+      <div class="form-group">
+        <label>Mother’s Name:</label>
+        <input type="text" id="motherName" onchange="toUpper(this)">
+      </div>
+
+      <div class="form-group">
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth:</label>
+        <input type="date">
+      </div>
+
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="email@xyz.com"
+               onfocus="highlight(this)" onblur="removeHighlight(this)">
+      </div>
+
+      <div class="form-group">
+        <label>Level:</label>
+        <select>
+          <option>PhD</option>
+          <option>Master</option>
+          <option>Degree</option>
+          <option>Diploma</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Department:</label>
+        <select>
+          <option>Computer Engineering</option>
+          <option>Information Technology</option>
+          <option>Electrical Engineering</option>
+          <option>Mechanical Engineering</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tel/Mobile:</label>
+        <input type="tel" placeholder="01x-xxxxxxx">
+      </div>
+
+     
+      <hr>
+
+      <div class="address-title">Address</div>
+
+      <div class="form-group">
+        <label>State:</label>
+        <input type="text">
+      </div>
+
+      <div class="form-group">
+        <label>City:</label>
+        <input type="text">
+      </div>
+
+      <div class="form-group">
+        <label>Postcode:</label>
+         <input type="text">
+      </div>
+
+  
+      <hr>
+
+      <div class="button-container">
+        <button type="button" onclick="showModal()">Register</button>
+        <button type="reset">Reset</button>
+      </div>
+
+    </form>
+  </div>
+
+
+  <div id="modalBox">
+    <div id="modalContent">
+      <h3>Your details have been saved!</h3>
+      <button onclick="closeModal()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    function toUpper(el) {
+      el.value = el.value.toUpperCase();
+    }
+
+    function highlight(el) {
+      el.style.backgroundColor = "#ffff99";
+    }
+
+
+  function removeHighlight(el) {
+  el.style.backgroundColor = "white";
+}
+
+    function showModal() {
+      document.getElementById("modalBox").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("modalBox").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
